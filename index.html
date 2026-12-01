@@ -107,6 +107,13 @@ h2.sh em{color:var(--orange);font-style:normal;}
 .card-strip{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.5rem;background:linear-gradient(to top,rgba(59,39,20,0.7),transparent);}
 .card-strip-title{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--cream);}
 
+/* SMYCKEN */
+#smycken{background:var(--sand);}
+.smycken-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;align-items:center;}
+.smycken-photo{display:block;width:100%;height:auto;border-radius:40px;}
+.smycken-text p{color:var(--brown-lt);font-size:1rem;margin-bottom:1.2rem;}
+.smycken-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+
 /* MODAL */
 .modal-backdrop{position:fixed;inset:0;z-index:800;background:rgba(26,16,8,0.85);display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity 0.4s;backdrop-filter:blur(4px);}
 .modal-backdrop.open{opacity:1;pointer-events:all;}
@@ -236,7 +243,7 @@ footer{background:var(--brown);padding:2.5rem 4rem;display:flex;justify-content:
   .quote-strip{padding:3rem 1.5rem;}
   section{padding:5rem 0;}
   .section-inner{padding:0 1.5rem;}
-  .om-grid,.kal-grid,.kontakt-grid{grid-template-columns:1fr;gap:3rem;}
+  .om-grid,.kal-grid,.kontakt-grid,.smycken-grid{grid-template-columns:1fr;gap:3rem;}
   .portfolio-header{flex-direction:column;align-items:flex-start;}
   .portfolio-grid{grid-template-columns:1fr 1fr;gap:0.8rem;}
   #shop-cta{padding:4rem 1.5rem;}
@@ -265,6 +272,7 @@ footer{background:var(--brown);padding:2.5rem 4rem;display:flex;justify-content:
   <ul class="nav-links">
     <li><a href="#om">Om mig</a></li>
     <li><a href="#portfolio">Verk</a></li>
+    <li><a href="#smycken">Smycken</a></li>
     <li><a href="#shop-cta">Shop</a></li>
     <li><a href="#kalender">Utställningar</a></li>
     <li><a href="#publiceringar">Publiceringar</a></li>
@@ -357,6 +365,34 @@ footer{background:var(--brown);padding:2.5rem 4rem;display:flex;justify-content:
   </div>
 </section>
 
+<!-- SMYCKEN -->
+<section id="smycken">
+  <div class="section-inner">
+    <div class="smycken-grid">
+      <div class="reveal">
+        <img src="smycke1.jpg" alt="Smycke av återbrukat glas" class="smycken-photo">
+      </div>
+      <div class="smycken-text reveal">
+        <div class="section-label">Smycken</div>
+        <h2 class="sh">Återbrukat glas <em>att bära</em></h2>
+        <p>Smyckena görs för hand av återbrukat glas. Det klara glaset möter djupa blå fragment och skapar ett levande spel av ljus, färg och struktur.</p>
+        <p>Varje smycke är unikt – en liten bit återbrukad historia, förvandlad till något nytt.</p>
+        <div class="om-tags">
+          <span class="tag">Halsband</span>
+          <span class="tag">Ringar</span>
+          <span class="tag">Handgjort</span>
+          <span class="tag">Återbrukat glas</span>
+          <span class="tag">Unikt</span>
+        </div>
+        <div class="smycken-cta">
+          <a href="#portfolio" class="btn-primary" onclick="showSmycken()">Se smyckena</a>
+          <a href="#kontakt" class="btn-outline" onclick="smyckeContact()">Fråga om smycken</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- MODAL -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOutside(event)">
   <div class="modal">
@@ -396,6 +432,7 @@ footer{background:var(--brown);padding:2.5rem 4rem;display:flex;justify-content:
         <div class="tidigare-wrap">
           <button class="tidigare-toggle" id="tidigareToggle" onclick="toggleTidigare()">Tidigare utställningar <span class="tidigare-toggle-arrow">↓</span></button>
           <div class="tidigare-list" id="tidigareList">
+            <div class="exh-past"><div class="exh-date"><div class="exh-day">2026</div></div><div><div class="exh-title">Kollaborera Julmarknad</div></div></div>
             <div class="exh-past"><div class="exh-date"><div class="exh-day">2026</div></div><div><div class="exh-title">Rya Centrum Konsthall</div><div class="exh-venue">Rydebäck</div></div></div>
             <div class="exh-past"><div class="exh-date"><div class="exh-day">2026</div></div><div><div class="exh-title">Kultur längs ån</div><div class="exh-venue">Ängelholm</div></div></div>
             <div class="exh-past"><div class="exh-date"><div class="exh-day">2026</div></div><div><div class="exh-title">Rymdblomman Summer Festival</div><div class="exh-venue">Brandstationen i Gåsebäck, Helsingborg</div></div></div>
@@ -536,7 +573,6 @@ footer{background:var(--brown);padding:2.5rem 4rem;display:flex;justify-content:
 // typ: "solo" | "group" | "popup" | "plan"
 // ═══════════════════════════════════════════════
 const kommande = [
-  { dag:"29 nov", manad:"", titel:"Kollaborera Julmarknad", plats:"", beskrivning:"", typ:"group" },
 ];
 
 const badgeLabels={solo:"Soloshow",group:"Gruppevent",popup:"Popup",plan:"Planerad"};
@@ -545,6 +581,7 @@ const badgeClasses={solo:"badge-solo",group:"badge-group",popup:"badge-group",pl
 function renderKommande(){
   const el=document.getElementById('kommandeList');
   if(!el)return;
+  if(!kommande.length){el.innerHTML='<div class="exh-desc" style="padding:2rem 0;">Inga utställningar inplanerade just nu – nya event läggs till här.</div>';return;}
   el.innerHTML=kommande.map(e=>`
     <div class="exh">
       <div class="exh-date"><div class="exh-day">${e.dag}</div><div class="exh-month">${e.manad}</div></div>
@@ -652,6 +689,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(t)t.scrollIntoView({behavior:'smooth'});
   });
 });
+
+// Smycken
+function showSmycken(){
+  const btn=[...document.querySelectorAll('.filter-btn')].find(b=>b.textContent.trim()==='Smycken');
+  if(btn)btn.click();
+}
+function smyckeContact(){
+  setTimeout(()=>{document.getElementById('inquiryType').value='Intresse för: smycken';},800);
+}
 
 renderKommande();
 </script>
