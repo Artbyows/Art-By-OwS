@@ -110,7 +110,9 @@ h2.sh em{color:var(--orange);font-style:normal;}
 /* SMYCKEN */
 #smycken{background:var(--sand);}
 .smycken-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;align-items:center;}
-.smycken-photo{display:block;width:100%;height:auto;border-radius:40px;}
+.smycken-gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.smycken-gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;transition:transform .4s;}
+.smycken-gallery img:hover{transform:scale(1.03);}
 .smycken-text p{color:var(--brown-lt);font-size:1rem;margin-bottom:1.2rem;}
 .smycken-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
 
@@ -370,7 +372,12 @@ footer{background:var(--brown);padding:2.5rem 4rem;display:flex;justify-content:
   <div class="section-inner">
     <div class="smycken-grid">
       <div class="reveal">
-        <img src="smycke1.jpg" alt="Smycke av återbrukat glas" class="smycken-photo">
+        <div class="smycken-gallery">
+          <img src="smycke1.jpg" alt="Smycke I" onclick="openModal('Smycke I','Smycke','Återbrukat glas · Unik','smycke1.jpg','Ett unikt smycke skapat för hand av återbrukat glas. Det klara glaset möter djupa blå fragment och skapar ett levande spel av ljus, färg och struktur. Varje smycke är unikt – en liten bit återbrukad historia, förvandlad till något nytt.')">
+          <img src="smycke2.jpg" alt="Smycke II" onclick="openModal('Smycke II','Smycke','Återbrukat glas · Unik','smycke2.jpg','Ett unikt, handgjort smycke av återbrukat glas.')">
+          <img src="smycke3.jpg" alt="Smycke III" onclick="openModal('Smycke III','Smycke','Återbrukat glas · Unik','smycke3.jpg','Ett unikt, handgjort smycke av återbrukat glas.')">
+          <img src="smycke4.jpg" alt="Smycke IV" onclick="openModal('Smycke IV','Smycke','Återbrukat glas · Unik','smycke4.jpg','Ett unikt, handgjort smycke av återbrukat glas.')">
+        </div>
       </div>
       <div class="smycken-text reveal">
         <div class="section-label">Smycken</div>
